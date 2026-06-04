@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Coach — AmourAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/global.css">
+<style>
+.coach-page{background:var(--dark);min-height:100vh;padding:88px 0 0;}
+.coach-layout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 68px);max-width:1200px;margin:0 auto;padding:20px 5%;gap:20px;}
+/* Sidebar */
+.csb{background:rgba(255,255,255,.04);border:1px solid var(--dark-bd);border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;}
+.csb-head{padding:18px 16px;border-bottom:1px solid var(--dark-bd);}
+.csb-head-title{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:3px;}
+.csb-head-sub{font-size:.73rem;color:rgba(255,255,255,.35);}
+.profile-card{margin:14px;padding:14px;background:rgba(200,68,90,.08);border:1px solid rgba(200,68,90,.2);border-radius:var(--r-sm);}
+.pc-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--g));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem;margin-bottom:9px;}
+.pc-name{font-size:.85rem;font-weight:600;color:#fff;margin-bottom:2px;}
+.pc-sub{font-size:.71rem;color:rgba(255,255,255,.38);}
+.pc-stats{display:flex;gap:10px;margin-top:10px;}
+.pc-stat{flex:1;text-align:center;}
+.pc-stat-val{font-size:1.05rem;font-weight:700;color:var(--r-l);}
+.pc-stat-lbl{font-size:.62rem;color:rgba(255,255,255,.28);}
+.topics{padding:0 12px 16px;overflow-y:auto;flex:1;}
+.topics-lbl{font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.25);margin:12px 0 8px;}
+.topic-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;font-size:.8rem;color:rgba(255,255,255,.45);cursor:pointer;transition:var(--tr);margin-bottom:3px;}
+.topic-item:hover,.topic-item.active{background:rgba(200,68,90,.15);color:rgba(255,255,255,.9);}
+.topic-item.active{color:#fff;}
+.topic-icon{font-size:.95rem;}
+/* Main Chat */
+.cmain{background:rgba(255,255,255,.04);border:1px solid var(--dark-bd);border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;}
+.cmain-head{padding:15px 18px;border-bottom:1px solid var(--dark-bd);display:flex;align-items:center;gap:12px;}
+.cmain-av{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--r),var(--g));display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.cmain-title{font-size:.92rem;font-weight:600;color:#fff;}
+.cmain-sub{font-size:.72rem;color:rgba(255,255,255,.35);}
+.chat-msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;}
+.chat-msgs::-webkit-scrollbar{width:4px;}
+.chat-msgs::-webkit-scrollbar-track{background:transparent;}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+.cm-wrap{max-width:75%;}
+.cm-ai{align-self:flex-start;}
+.cm-user{align-self:flex-end;}
+.cm-sender{font-size:.68rem;font-weight:600;color:var(--r-l);margin-bottom:4px;}
+.cm-bubble{padding:12px 16px;border-radius:16px;font-size:.875rem;line-height:1.65;}
+.cm-bubble-ai{background:rgba(200,68,90,.12);border:1px solid rgba(200,68,90,.2);color:rgba(255,255,255,.88);border-radius:4px 16px 16px 16px;}
+.cm-bubble-user{background:var(--r);color:#fff;border-radius:16px 16px 4px 16px;}
+.typing-wrap{align-self:flex-start;max-width:75%;}
+.typing-bubble{background:rgba(200,68,90,.12);border:1px solid rgba(200,68,90,.2);border-radius:4px 16px 16px 16px;padding:12px 16px;display:flex;gap:5px;align-items:center;}
+.suggestions-row{padding:0 16px 10px;display:flex;gap:8px;flex-wrap:wrap;}
+.sugg-pill{padding:6px 14px;border-radius:var(--r-pill);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.76rem;color:rgba(255,255,255,.5);cursor:pointer;transition:var(--tr);}
+.sugg-pill:hover{background:rgba(200,68,90,.15);color:rgba(255,255,255,.85);border-color:rgba(200,68,90,.3);}
+.chat-inp-area{padding:12px 14px;border-top:1px solid var(--dark-bd);display:flex;gap:10px;align-items:flex-end;}
+.chat-textarea{flex:1;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 14px;font-size:.875rem;color:#fff;font-family:var(--ff-b);resize:none;height:46px;max-height:120px;line-height:1.5;transition:var(--tr);}
+.chat-textarea::placeholder{color:rgba(255,255,255,.25);}
+.chat-textarea:focus{outline:none;border-color:var(--r);background:rgba(255,255,255,.08);}
+.chat-send-btn{width:46px;height:46px;border-radius:12px;background:var(--r);border:none;cursor:pointer;color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr);}
+.chat-send-btn:hover{background:var(--r-d);}
+/* Analyzer Panel */
+.analyzer-panel{position:fixed;top:68px;right:0;width:340px;height:calc(100vh - 68px);background:var(--dark-2);border-left:1px solid var(--dark-bd);padding:20px;overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:100;}
+.analyzer-panel.open{transform:translateX(0);}
+.ap-title{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+.ap-close{background:none;border:none;color:rgba(255,255,255,.4);font-size:1.2rem;cursor:pointer;}
+.ap-close:hover{color:#fff;}
+.score-ring{text-align:center;margin-bottom:20px;}
+.ap-label{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;}
+.ap-bars{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ap-bar-row{display:flex;align-items:center;gap:10px;}
+.ap-bar-lbl{font-size:.75rem;color:rgba(255,255,255,.5);width:110px;flex-shrink:0;}
+.ap-bar-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.ap-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--r),var(--g));}
+.ap-bar-val{font-size:.72rem;color:rgba(255,255,255,.6);width:24px;text-align:right;}
+.ap-suggestion{background:rgba(200,68,90,.08);border:1px solid rgba(200,68,90,.18);border-radius:var(--r-sm);padding:12px;font-size:.8rem;color:rgba(255,255,255,.75);line-height:1.65;margin-bottom:8px;}
+
+@media(max-width:900px){.coach-layout{grid-template-columns:1fr;}.csb{display:none;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div id="login-modal-placeholder"></div>
+
+<div class="coach-page">
+  <div class="coach-layout">
+    <!-- Sidebar -->
+    <div class="csb">
+      <div class="csb-head">
+        <div class="csb-head-title">🧠 Aria's Studio</div>
+        <div class="csb-head-sub">Your AI Relationship Coach</div>
+      </div>
+      <div class="profile-card">
+        <div class="pc-av" id="pc-av-letter">R</div>
+        <div class="pc-name" id="pc-name">Rahul Kumar</div>
+        <div class="pc-sub">Premium · Anxious-Secure blend</div>
+        <div class="pc-stats">
+          <div class="pc-stat"><div class="pc-stat-val">82</div><div class="pc-stat-lbl">Score</div></div>
+          <div class="pc-stat"><div class="pc-stat-val">🔥14</div><div class="pc-stat-lbl">Streak</div></div>
+          <div class="pc-stat"><div class="pc-stat-val">Lv7</div><div class="pc-stat-lbl">Level</div></div>
+        </div>
+      </div>
+      <div class="topics">
+        <div class="topics-lbl">Topics</div>
+        <div class="topic-item active" onclick="setTopic(this,'general')"><span class="topic-icon">💬</span>General Coaching</div>
+        <div class="topic-item" onclick="setTopic(this,'confidence')"><span class="topic-icon">💪</span>Confidence Building</div>
+        <div class="topic-item" onclick="setTopic(this,'messaging')"><span class="topic-icon">📱</span>Message Improvement</div>
+        <div class="topic-item" onclick="setTopic(this,'first-date')"><span class="topic-icon">☕</span>First Date Prep</div>
+        <div class="topic-item" onclick="setTopic(this,'breakup')"><span class="topic-icon">💔</span>Breakup Recovery</div>
+        <div class="topic-item" onclick="setTopic(this,'anxiety')"><span class="topic-icon">😰</span>Dating Anxiety</div>
+        <div class="topic-item" onclick="setTopic(this,'couple')"><span class="topic-icon">💑</span>Couples Coaching</div>
+        <div class="topic-item" onclick="setTopic(this,'attachment')"><span class="topic-icon">🔗</span>Attachment Styles</div>
+        <div class="topics-lbl" style="margin-top:16px;">Tools</div>
+        <div class="topic-item" onclick="toggleAnalyzer()"><span class="topic-icon">📊</span>Chat Analyzer</div>
+        <div class="topic-item" onclick="showToast('Icebreaker generated! ❄️')"><span class="topic-icon">❄️</span>Icebreaker Generator</div>
+        <div class="topic-item" onclick="showToast('Date planner opened! 🗓️')"><span class="topic-icon">🗓️</span>Date Planner</div>
+      </div>
+    </div>
+    <!-- Main Chat -->
+    <div class="cmain">
+      <div class="cmain-head">
+        <div class="cmain-av">💗</div>
+        <div>
+          <div class="cmain-title">Aria — Your AI Relationship Coach</div>
+          <div class="cmain-sub" id="topic-label">General Coaching · Secure attachment specialist</div>
+        </div>
+        <button onclick="toggleAnalyzer()" style="margin-left:auto;background:rgba(200,68,90,.15);border:1px solid rgba(200,68,90,.25);color:var(--r-l);border-radius:var(--r-sm);padding:6px 14px;font-size:.76rem;cursor:pointer;font-family:var(--ff-b);">📊 Analyzer</button>
+      </div>
+      <div class="chat-msgs" id="coach-msgs">
+        <div class="cm-wrap cm-ai">
+          <div class="cm-sender">Aria · AmourAI Coach</div>
+          <div class="cm-bubble cm-bubble-ai">Hi! 👋 I've been reviewing your progress — you're on a 14-day streak and your confidence score went up 8 points this week. Real growth!<br><br>I'm here for whatever you need today. Ask me about messaging someone you like, dealing with dating anxiety, understanding attachment patterns, or anything relationship-related. 💗</div>
+        </div>
+      </div>
+      <div class="suggestions-row" id="suggestions-row">
+        <div class="sugg-pill" onclick="usePrompt(this)">How do I start better conversations?</div>
+        <div class="sugg-pill" onclick="usePrompt(this)">Help me write a first message</div>
+        <div class="sugg-pill" onclick="usePrompt(this)">I feel anxious about dating</div>
+        <div class="sugg-pill" onclick="usePrompt(this)">What's my attachment style?</div>
+        <div class="sugg-pill" onclick="usePrompt(this)">Rate my opening line</div>
+      </div>
+      <div class="chat-inp-area">
+        <textarea class="chat-textarea" id="coach-inp" placeholder="Ask Aria anything about your love life..." rows="1"></textarea>
+        <button class="chat-send-btn" onclick="sendCoach()">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chat Analyzer Panel -->
+<div class="analyzer-panel" id="analyzer-panel">
+  <div class="ap-title">
+    📊 Chat Analyzer
+    <button class="ap-close" onclick="toggleAnalyzer()">✕</button>
+  </div>
+  <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:14px;">Paste a conversation below to get an AI analysis of tone, confidence, and suggestions.</p>
+  <textarea class="inp-dark" id="analyze-text" style="height:100px;resize:vertical;border-radius:var(--r-sm);" placeholder="Paste chat conversation here..."></textarea>
+  <button class="btn-primary" style="width:100%;justify-content:center;margin-top:10px;font-size:.84rem;" onclick="runAnalyzer()">Analyze Chat</button>
+  <div id="analyzer-results" style="display:none;margin-top:16px;">
+    <div class="score-ring">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(200,68,90,.15)" stroke-width="8"/>
+        <circle cx="45" cy="45" r="38" fill="none" stroke="url(#ag)" stroke-width="8"
+          stroke-dasharray="190 239" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 45 45)" id="analysis-ring"/>
+        <defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C8445A"/><stop offset="100%" stop-color="#C9913A"/></linearGradient></defs>
+        <text x="45" y="41" text-anchor="middle" font-family="Playfair Display,serif" font-size="18" font-weight="700" fill="#fff" id="analysis-score">76</text>
+        <text x="45" y="55" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="7" fill="rgba(255,255,255,.45)">CHAT SCORE</text>
+      </svg>
+    </div>
+    <div class="ap-label">Tone Breakdown</div>
+    <div class="ap-bars">
+      <div class="ap-bar-row"><div class="ap-bar-lbl">Confidence</div><div class="ap-bar-track"><div class="ap-bar-fill" id="ab-confidence" style="width:0%"></div></div><div class="ap-bar-val" id="abv-confidence">0</div></div>
+      <div class="ap-bar-row"><div class="ap-bar-lbl">Warmth</div><div class="ap-bar-track"><div class="ap-bar-fill" id="ab-warmth" style="width:0%"></div></div><div class="ap-bar-val" id="abv-warmth">0</div></div>
+      <div class="ap-bar-row"><div class="ap-bar-lbl">Curiosity</div><div class="ap-bar-track"><div class="ap-bar-fill" id="ab-curiosity" style="width:0%"></div></div><div class="ap-bar-val" id="abv-curiosity">0</div></div>
+      <div class="ap-bar-row"><div class="ap-bar-lbl">Neediness⚠️</div><div class="ap-bar-track"><div class="ap-bar-fill" id="ab-needy" style="width:0%;background:linear-gradient(90deg,#f87171,#fb923c)"></div></div><div class="ap-bar-val" id="abv-needy">0</div></div>
+    </div>
+    <div class="ap-label">AI Suggestions</div>
+    <div id="ap-suggestions"></div>
+  </div>
+</div>
+
+<div id="toast-placeholder"></div>
+<script src="js/partials.js"></script>
+<script src="js/global.js"></script>
+<script>
+'use strict';
+const topicLabels = {
+  general:'General Coaching · Secure attachment specialist',
+  confidence:'Confidence Building · 14-day streak active 🔥',
+  messaging:'Message Improvement · Chat analyzer ready',
+  'first-date':'First Date Prep · Personalized tips',
+  breakup:'Breakup Recovery · Healing & growth focus',
+  anxiety:'Dating Anxiety · Calm, evidence-based support',
+  couple:'Couples Coaching · Intimacy deepening',
+  attachment:'Attachment Styles · Anxious-Secure detected',
+};
+const coachReplies = {
+  general:[
+    "That's a really important question! The biggest shift is moving from trying to impress to being genuinely curious. When you focus on understanding the other person rather than performing for them, anxiety naturally drops. What specific situation are you navigating right now? 🎯",
+    "Here's what research on attraction actually shows: humor, confidence, and genuine interest are the top 3 factors — not looks, money, or cleverness. The most effective opener is simply asking about something specific from their profile or recent convo. 'What made you choose [X]?' works like magic ✨",
+    "Confidence isn't about feeling fearless — it's about acting despite the fear. For the next 7 days, do one small, slightly uncomfortable social thing daily. Start tiny (smile at a barista) and build up. Your brain learns confidence through evidence, not motivation 💪"
+  ],
+  confidence:[
+    "Real confidence comes from doing scary things repeatedly until they stop being scary. Your 14-day streak proves you're already doing this! What's the next-level challenge you've been avoiding? 🌟",
+    "Here's a powerful reframe: instead of thinking 'I need to be confident,' try 'I'm genuinely interested in this person.' Interest is magnetic. Neediness isn't. The shift is subtle but transformative 🔄"
+  ],
+  messaging:[
+    "The golden rule of great texts: Specificity + Story + Question. 'That Goa trip sounds amazing — what's one thing that surprised you most?' hits 10× better than 'Cool!' Try it tonight 📱",
+    "I've noticed a common pattern — short, safe responses. Next message, try adding one small personal detail about yourself. Vulnerability in small doses creates connection fast 💬"
+  ],
+  'first-date':[
+    "First dates are not interviews — they're experiences. Pick a place with built-in conversation starters (art gallery, street food market, bookstore café). Have 3 open questions ready but don't stick to a script. The best dates feel like exciting accidents ☕",
+    "Before the date: 4-7-8 breathing (4 in, 7 hold, 8 out) × 4 cycles literally turns off the anxiety response. During the date: lean forward slightly, use their name once or twice, and genuinely listen for the 'golden thread' — a topic they light up about 🌟"
+  ],
+  breakup:[
+    "Breakups activate the same brain regions as physical pain — what you're feeling is real and valid. The research says: don't check their social media (increases recovery time by 40%), maintain your routines, and focus on who you're becoming, not what you lost 💙",
+    "Grief has no timeline. Be patient with yourself. What's one small thing you can do today purely for your own joy — something that has nothing to do with the relationship? Start there 🌱"
+  ],
+  anxiety:[
+    "Dating anxiety is almost always about the outcome, not the person. The moment you shift from 'I need this to go well' to 'I'm curious about this person' — the anxiety dissolves. Try it: what are you actually curious about them? 💙",
+    "Your nervous system doesn't know the difference between a date and a threat. Before your next date: 4-7-8 breathing × 4 cycles. It literally switches off the anxiety response 🧘"
+  ],
+  couple:[
+    "The 2-year plateau is real but completely reversible. It happens when novelty fades and routine takes over. The fix: scheduled novelty — try one completely new shared experience per week. Newness together re-activates the dopamine circuits of early dating 💑",
+    "The Gottman Institute found that the ratio of positive to negative interactions in happy couples is 5:1. You don't need to eliminate conflict — you need 5× more appreciation, curiosity, and warmth. What's one genuine appreciation you can share today? 🌹"
+  ],
+  attachment:[
+    "Based on your responses, you show an anxious-secure blend — you genuinely want deep connection (wonderful!) but sometimes interpret neutrality as rejection. The practice: learn to self-soothe between interactions. Journal, exercise, or call a friend. Break the rumination spiral 🧠",
+    "Secure attachment is a skill, not a fixed trait. You can literally rewire your attachment patterns through consistent, safe relationships — including this coaching relationship. Every time you notice an anxious thought and choose curiosity instead, you're building new neural pathways 🌿"
+  ]
+};
+let activeTopic = 'general';
+let topicIdxMap = {};
+
+function setTopic(el, topic) {
+  document.querySelectorAll('.topic-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  activeTopic = topic;
+  document.getElementById('topic-label').textContent = topicLabels[topic] || topicLabels.general;
+  showToast(`Topic: ${el.querySelector(':not(.topic-icon)').textContent.trim()} 💬`);
+}
+
+function usePrompt(pill) {
+  document.getElementById('coach-inp').value = pill.textContent.trim();
+  sendCoach();
+}
+
+function sendCoach() {
+  const inp = document.getElementById('coach-inp');
+  if (!inp.value.trim()) return;
+  const msgs = document.getElementById('coach-msgs');
+
+  const userWrap = document.createElement('div');
+  userWrap.className = 'cm-wrap cm-user';
+  userWrap.innerHTML = `<div class="cm-bubble cm-bubble-user">${inp.value}</div>`;
+  msgs.appendChild(userWrap);
+  inp.value = ''; inp.style.height = '46px';
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Typing
+  const tWrap = document.createElement('div');
+  tWrap.className = 'typing-wrap'; tWrap.id = 'c-typing';
+  tWrap.innerHTML = `<div class="cm-sender">Aria · thinking...</div><div class="typing-bubble"><span class="td" style="color:var(--r)"></span><span class="td" style="color:var(--r)"></span><span class="td" style="color:var(--r)"></span></div>`;
+  msgs.appendChild(tWrap);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    document.getElementById('c-typing')?.remove();
+    const replies = coachReplies[activeTopic] || coachReplies.general;
+    const idx = (topicIdxMap[activeTopic] || 0) % replies.length;
+    topicIdxMap[activeTopic] = idx + 1;
+    const aiWrap = document.createElement('div');
+    aiWrap.className = 'cm-wrap cm-ai';
+    aiWrap.innerHTML = `<div class="cm-sender">Aria · AmourAI Coach</div><div class="cm-bubble cm-bubble-ai">${replies[idx]}</div>`;
+    msgs.appendChild(aiWrap);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1800);
+}
+
+function toggleAnalyzer() {
+  document.getElementById('analyzer-panel').classList.toggle('open');
+}
+
+function runAnalyzer() {
+  const text = document.getElementById('analyze-text').value;
+  if (text.length < 20) { showToast('Please paste a longer conversation (20+ chars)', '⚠️'); return; }
+
+  // Simulate analysis
+  const scores = {
+    confidence: 55 + Math.floor(Math.random() * 30),
+    warmth: 60 + Math.floor(Math.random() * 25),
+    curiosity: 45 + Math.floor(Math.random() * 35),
+    needy: 15 + Math.floor(Math.random() * 25),
+  };
+  const overall = Math.round((scores.confidence + scores.warmth + scores.curiosity) / 3 - scores.needy * 0.3);
+
+  document.getElementById('analysis-score').textContent = overall;
+  Object.entries(scores).forEach(([key, val]) => {
+    const fill = document.getElementById('ab-' + key);
+    const label = document.getElementById('abv-' + key);
+    if (fill) { fill.style.width = '0%'; setTimeout(() => { fill.style.width = val + '%'; }, 100); }
+    if (label) label.textContent = val;
+  });
+
+  const suggestions = [
+    "✅ Add a personal story or experience to your next message to create instant connection.",
+    "💡 End messages with an open question — you're currently ending 2/3 replies with statements.",
+    "⚡ Your response time is great! Consistency signals interest without appearing desperate.",
+  ];
+  const sugEl = document.getElementById('ap-suggestions');
+  sugEl.innerHTML = suggestions.map(s => `<div class="ap-suggestion">${s}</div>`).join('');
+  document.getElementById('analyzer-results').style.display = 'block';
+  showToast('Chat analyzed! ✅', '📊');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('coach-inp');
+  inp?.addEventListener('keypress', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendCoach(); } });
+  inp?.addEventListener('input', () => { inp.style.height = '46px'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; });
+
+  const user = Store?.get('user');
+  if (user) {
+    document.getElementById('pc-name').textContent = user.name || 'Rahul Kumar';
+    document.getElementById('pc-av-letter').textContent = (user.name || 'R')[0].toUpperCase();
+  }
+});
+</script>
+</body>
+</html>

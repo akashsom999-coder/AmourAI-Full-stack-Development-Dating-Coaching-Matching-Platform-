@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pricing — AmourAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/global.css">
+<style>
+.ph{background:var(--dark);text-align:center;padding:100px 5% 70px;position:relative;overflow:hidden;}
+.ph-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(200,68,90,.12) 0%,transparent 60%);pointer-events:none;}
+.tog-row{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:28px;position:relative;}
+.tog-lbl{font-size:.88rem;}.tog-on{color:#fff;font-weight:600;}.tog-off{color:rgba(255,255,255,.45);}
+.save-pill{background:var(--g);color:var(--dark);font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:var(--r-pill);}
+.plans-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:940px;margin:52px auto 0;padding:0 5%;}
+.pc{background:var(--white);border-radius:var(--r-lg);border:1.5px solid var(--b-soft);padding:34px 26px;transition:var(--tr);}
+.pc:hover{box-shadow:var(--sh-s);}
+.pc.pop{background:var(--dark);border-color:var(--dark);transform:scale(1.04);box-shadow:var(--sh-d);}
+.pop-lbl{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 11px;border-radius:var(--r-pill);display:inline-block;background:var(--r);color:#fff;margin-bottom:12px;}
+.pn{font-family:var(--ff-d);font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.pc.pop .pn{color:#fff;}
+.pd{font-size:.82rem;color:var(--ink-3);margin-bottom:18px;}
+.pc.pop .pd{color:rgba(255,255,255,.38);}
+.pr{display:flex;align-items:baseline;gap:4px;margin-bottom:22px;}
+.pa{font-family:var(--ff-d);font-size:2.8rem;font-weight:700;color:var(--r);}
+.pp{font-size:.82rem;color:var(--ink-3);}
+.pc.pop .pp{color:rgba(255,255,255,.35);}
+.pfl{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+.pfl li{font-size:.83rem;color:var(--ink-2);display:flex;align-items:flex-start;gap:9px;}
+.pc.pop .pfl li{color:rgba(255,255,255,.65);}
+.pfl li::before{content:'✓';font-size:.68rem;font-weight:700;color:#fff;background:var(--r);width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.pfl li.no{color:var(--ink-4);}
+.pfl li.no::before{background:var(--b-soft);color:var(--ink-4);content:'—';font-size:.75rem;}
+.pbtn{width:100%;padding:12px;border-radius:var(--r-pill);font-size:.87rem;font-weight:600;font-family:var(--ff-b);cursor:pointer;transition:var(--tr);}
+.pbtn-o{background:transparent;color:var(--r);border:1.5px solid var(--r);}
+.pbtn-o:hover{background:var(--r);color:#fff;}
+.pbtn-s{background:var(--r);color:#fff;border:1.5px solid var(--r);box-shadow:0 4px 18px rgba(200,68,90,.32);}
+.pbtn-s:hover{background:var(--r-d);}
+.cmp{max-width:920px;margin:56px auto 0;padding:0 5%;}
+.cmp-title{font-family:var(--ff-d);font-size:1.75rem;font-weight:700;text-align:center;margin-bottom:32px;}
+.ctbl{width:100%;border-collapse:collapse;}
+.ctbl th{font-size:.78rem;font-weight:600;color:var(--ink-2);padding:11px 15px;border-bottom:2px solid var(--b-med);text-align:left;}
+.ctbl th:not(:first-child){text-align:center;}
+.ctbl th.hi{color:var(--r);}
+.ctbl td{font-size:.83rem;padding:11px 15px;border-bottom:1px solid var(--b-soft);color:var(--ink-2);vertical-align:middle;}
+.ctbl td:not(:first-child){text-align:center;}
+.ctbl tr:hover td{background:var(--r-p);}
+.cy{color:var(--r);font-size:.95rem;font-weight:700;}
+.cn{color:var(--ink-4);}
+.clim{font-size:.76rem;color:var(--ink-3);}
+.faq-sec{max-width:700px;margin:0 auto;padding:60px 5%;}
+.faq-title{font-family:var(--ff-d);font-size:1.75rem;font-weight:700;text-align:center;margin-bottom:32px;}
+.faq-item{border-bottom:1px solid var(--b-soft);padding:16px 0;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;font-size:.88rem;font-weight:600;color:var(--ink);cursor:pointer;}
+.faq-ic{font-size:1.05rem;color:var(--r);transition:transform .25s;flex-shrink:0;}
+.faq-item.open .faq-ic{transform:rotate(45deg);}
+.faq-a{font-size:.83rem;color:var(--ink-2);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .2s;}
+.faq-item.open .faq-a{max-height:200px;padding-top:9px;}
+@media(max-width:900px){.plans-wrap{grid-template-columns:1fr;max-width:380px;}.pc.pop{transform:none;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div><div id="login-modal-placeholder"></div>
+<div class="ph">
+  <div class="ph-bg"></div>
+  <div style="position:relative">
+    <div class="chip chip-dark">Pricing</div>
+    <h1 class="h1" style="color:#fff">Simple, transparent <em class="em">pricing</em></h1>
+    <p class="lead" style="color:rgba(255,255,255,.45);max-width:460px;margin:12px auto 0">Start free. Upgrade when you're ready. Cancel anytime.</p>
+    <div class="tog-row">
+      <span class="tog-lbl tog-on" id="lbl-m">Monthly</span>
+      <label class="toggle-wrap"><input type="checkbox" class="toggle-inp" id="bill-tog" onchange="toggleBilling()"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+      <span class="tog-lbl tog-off" id="lbl-y">Yearly</span>
+      <span class="save-pill" id="save-pill" style="display:none">Save 30%</span>
+    </div>
+  </div>
+</div>
+
+<div class="plans-wrap">
+  <div class="pc reveal">
+    <div class="pn">Starter</div>
+    <div class="pd">Perfect to get started</div>
+    <div class="pr"><div class="pa" style="color:var(--ink)">₹0</div><div class="pp">/month</div></div>
+    <ul class="pfl">
+      <li>5 AI messages per day</li>
+      <li>Basic personality analysis</li>
+      <li>3 missions per week</li>
+      <li>Community access (read)</li>
+      <li class="no">Relationship health score</li>
+      <li class="no">Chat improver tool</li>
+      <li class="no">Human coach sessions</li>
+    </ul>
+    <button class="pbtn pbtn-o" onclick="openLoginModal()">Get Started Free</button>
+  </div>
+  <div class="pc pop reveal">
+    <div class="pop-lbl">Most Popular</div>
+    <div class="pn">Premium</div>
+    <div class="pd">Full AI access, unlimited</div>
+    <div class="pr"><div class="pa" id="prem-amt">₹899</div><div class="pp">/month</div></div>
+    <ul class="pfl">
+      <li>Unlimited AI coaching</li>
+      <li>Full health score (8 dims)</li>
+      <li>Chat improver unlimited</li>
+      <li>All 60+ missions unlocked</li>
+      <li>Couple dashboard & features</li>
+      <li>Virtual dating simulator</li>
+      <li>Priority AI responses</li>
+    </ul>
+    <a href="dashboard.html" class="pbtn pbtn-s" style="display:block;text-align:center;text-decoration:none">Start 7-Day Free Trial</a>
+  </div>
+  <div class="pc reveal">
+    <div class="pn">Pro Coaching</div>
+    <div class="pd">Human expertise + AI</div>
+    <div class="pr"><div class="pa" style="color:var(--ink)" id="pro-amt">₹3,999</div><div class="pp">/month</div></div>
+    <ul class="pfl">
+      <li>Everything in Premium</li>
+      <li>4 sessions/month with coach</li>
+      <li>Custom relationship roadmap</li>
+      <li>WhatsApp coach access</li>
+      <li>Profile & bio review</li>
+      <li>Monthly live workshops</li>
+      <li>Dedicated account manager</li>
+    </ul>
+    <button class="pbtn pbtn-o" onclick="showToast('Consultation booked! We\'ll call within 24h 📞')">Book Free Consultation</button>
+  </div>
+</div>
+
+<!-- Compare Table -->
+<div class="cmp">
+  <h2 class="cmp-title">Full Feature Comparison</h2>
+  <div style="overflow-x:auto">
+    <table class="ctbl">
+      <thead><tr><th>Feature</th><th>Starter</th><th class="hi">Premium</th><th>Pro</th></tr></thead>
+      <tbody>
+        <tr><td>AI Coach Messages</td><td><span class="clim">5/day</span></td><td><span class="cy">∞ Unlimited</span></td><td><span class="cy">∞ Unlimited</span></td></tr>
+        <tr><td>Relationship Health Score</td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+        <tr><td>Chat Improver Tool</td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+        <tr><td>Missions</td><td><span class="clim">3/week</span></td><td><span class="cy">All 60+</span></td><td><span class="cy">All 60+</span></td></tr>
+        <tr><td>Virtual Dating Simulator</td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+        <tr><td>Couple Dashboard</td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓</span></td></tr>
+        <tr><td>Human Coach Sessions</td><td><span class="cn">—</span></td><td><span class="cn">—</span></td><td><span class="cy">4/month</span></td></tr>
+        <tr><td>WhatsApp Coach Access</td><td><span class="cn">—</span></td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td></tr>
+        <tr><td>Community Access</td><td><span class="clim">Read only</span></td><td><span class="cy">Full</span></td><td><span class="cy">Full + Expert</span></td></tr>
+        <tr><td>Analytics Dashboard</td><td><span class="cn">—</span></td><td><span class="cy">✓</span></td><td><span class="cy">✓ + Advanced</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-sec">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  <div class="faq-item"><div class="faq-q">Is my data private and secure?<span class="faq-ic">+</span></div><div class="faq-a">Absolutely. All conversations are end-to-end encrypted. We never share your personal data with third parties. Your relationship details stay completely private — only you can see your reports.</div></div>
+  <div class="faq-item"><div class="faq-q">Can I cancel my subscription anytime?<span class="faq-ic">+</span></div><div class="faq-a">Yes, no questions asked. Cancel from your settings anytime. You'll retain access until the end of your billing period. We offer a 7-day money-back guarantee on Premium.</div></div>
+  <div class="faq-item"><div class="faq-q">Is AmourAI suitable for arranged marriages?<span class="faq-ic">+</span></div><div class="faq-a">Yes! We have specific programs for arranged marriage setups — pre-marriage communication skills, getting to know your partner deeply, and building connection over time.</div></div>
+  <div class="faq-item"><div class="faq-q">How is AmourAI different from therapy?<span class="faq-ic">+</span></div><div class="faq-a">AmourAI is a coaching and skill-building platform, not therapy. We help you build practical dating and relationship skills day-to-day. For serious mental health concerns, please consult a licensed professional.</div></div>
+  <div class="faq-item"><div class="faq-q">Do you offer student discounts?<span class="faq-ic">+</span></div><div class="faq-a">Yes! Students with a valid college email get 30% off Premium. Use code STUDENT30 at checkout. We believe everyone should have access to great relationship education.</div></div>
+</div>
+
+<div class="cta-banner">
+  <h2>Start your free trial today</h2>
+  <p>7 days Premium — no credit card required.</p>
+  <div class="cta-btns"><a href="dashboard.html" class="btn-white" style="text-decoration:none">🚀 Start Free Trial</a></div>
+</div>
+
+<div id="footer-placeholder"></div><div id="toast-placeholder"></div>
+<script src="js/partials.js"></script><script src="js/global.js"></script>
+<script>
+function toggleBilling(){
+  const on=document.getElementById('bill-tog').checked;
+  document.getElementById('prem-amt').textContent=on?'₹629':'₹899';
+  document.getElementById('pro-amt').textContent=on?'₹2,799':'₹3,999';
+  document.getElementById('lbl-m').className='tog-lbl '+(on?'tog-off':'tog-on');
+  document.getElementById('lbl-y').className='tog-lbl '+(on?'tog-on':'tog-off');
+  document.getElementById('save-pill').style.display=on?'inline':'none';
+}
+</script>
+</body></html>

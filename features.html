@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — AmourAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/global.css">
+<style>
+body{background:var(--dark);}
+.dash-wrap{display:flex;height:100vh;padding-top:68px;}
+.side{width:210px;flex-shrink:0;background:rgba(0,0,0,.3);border-right:1px solid var(--dark-bd);padding:18px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;}
+.si{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;font-size:.81rem;color:rgba(255,255,255,.45);cursor:pointer;transition:var(--tr);}
+.si:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.05);}
+.si.act{color:#fff;background:rgba(200,68,90,.2);}
+.si-ic{font-size:.95rem;flex-shrink:0;}
+.sep{height:1px;background:var(--dark-bd);margin:6px 0;}
+.slbl{font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:4px 11px;}
+.main{flex:1;overflow-y:auto;padding:26px 28px;}
+.sc{display:none;}.sc.act{display:block;}
+.sc-title{font-family:var(--ff-d);font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:4px;}
+.sc-sub{font-size:.82rem;color:rgba(255,255,255,.35);margin-bottom:24px;}
+.krow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.kb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:17px;}
+.kl{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.33);margin-bottom:6px;}
+.kv{font-family:var(--ff-d);font-size:1.9rem;font-weight:700;color:#fff;line-height:1;}
+.kc{font-size:.68rem;margin-top:4px;}.cup{color:#34d399;}.cdn{color:#f87171;}
+.dc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:17px;}
+.dt{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:12px;}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:16px;}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px;}
+.bChart{display:flex;align-items:flex-end;gap:7px;height:88px;padding-top:8px;}
+.bar{flex:1;border-radius:4px 4px 0 0;background:rgba(200,68,90,.25);cursor:pointer;transition:var(--tr);position:relative;}
+.bar:hover,.bar.hi{background:var(--r);}
+.bar span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:.58rem;color:rgba(255,255,255,.22);white-space:nowrap;}
+.rbars{display:flex;flex-direction:column;gap:11px;}
+.rr{display:flex;align-items:center;gap:10px;}
+.rl{font-size:.74rem;color:rgba(255,255,255,.44);width:140px;flex-shrink:0;}
+.rt{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.rf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--r),var(--g));}
+.rv{font-size:.74rem;font-weight:600;color:rgba(255,255,255,.65);width:26px;text-align:right;}
+.mli{display:flex;align-items:center;gap:11px;padding:11px 13px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;cursor:pointer;transition:var(--tr);margin-bottom:7px;}
+.mli:hover{background:rgba(200,68,90,.1);border-color:rgba(200,68,90,.2);}
+.mck{width:21px;height:21px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+.mck.done{background:#34d399;border-color:#34d399;color:#fff;}
+.mt{font-size:.82rem;color:rgba(255,255,255,.78);flex:1;}
+.mp{font-size:.71rem;color:var(--g);white-space:nowrap;}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.set-lbl{font-size:.875rem;color:rgba(255,255,255,.68);}
+.set-sub{font-size:.7rem;color:rgba(255,255,255,.28);margin-top:2px;}
+@media(max-width:768px){.side{width:52px;}.si span:not(.si-ic){display:none;}.krow{grid-template-columns:1fr 1fr;}.two{grid-template-columns:1fr;}.three{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<div id="login-modal-placeholder"></div>
+<div class="dash-wrap">
+  <div class="side">
+    <div class="slbl">Menu</div>
+    <div class="si act" onclick="ds('overview',this)"><span class="si-ic">🏠</span><span>Overview</span></div>
+    <div class="si" onclick="ds('health',this)"><span class="si-ic">💯</span><span>Health Score</span></div>
+    <div class="si" onclick="ds('missions',this)"><span class="si-ic">🎯</span><span>Missions</span></div>
+    <div class="si" onclick="ds('analytics',this)"><span class="si-ic">📊</span><span>Analytics</span></div>
+    <div class="si" onclick="ds('couple',this)"><span class="si-ic">💑</span><span>Couple</span></div>
+    <div class="sep"></div>
+    <div class="slbl">Quick</div>
+    <div class="si" onclick="window.location='ai-coach.html'"><span class="si-ic">🧠</span><span>AI Coach</span></div>
+    <div class="si" onclick="window.location='community.html'"><span class="si-ic">🌐</span><span>Community</span></div>
+    <div class="sep"></div>
+    <div class="si" onclick="ds('settings',this)"><span class="si-ic">⚙️</span><span>Settings</span></div>
+  </div>
+  <div class="main">
+
+    <!-- OVERVIEW -->
+    <div id="sc-overview" class="sc act">
+      <div class="sc-title">Good evening, <span id="dash-name">Rahul</span> 👋</div>
+      <div class="sc-sub">Here's your relationship progress this week</div>
+      <div class="krow">
+        <div class="kb"><div class="kl">Love Score</div><div class="kv">82</div><div class="kc cup">↑ +7 this month</div></div>
+        <div class="kb"><div class="kl">Total XP</div><div class="kv">2,840</div><div class="kc cup">↑ +340 this week</div></div>
+        <div class="kb"><div class="kl">Missions</div><div class="kv">24</div><div class="kc cup">↑ +3 this week</div></div>
+        <div class="kb"><div class="kl">Streak</div><div class="kv">🔥14</div><div class="kc" style="color:rgba(255,255,255,.3)">days in a row</div></div>
+      </div>
+      <div class="two">
+        <div class="dc">
+          <div class="dt">Love Score Trend (8 Weeks)</div>
+          <div class="bChart">
+            <div class="bar" style="height:45%"><span>W1</span></div><div class="bar" style="height:52%"><span>W2</span></div>
+            <div class="bar" style="height:60%"><span>W3</span></div><div class="bar" style="height:66%"><span>W4</span></div>
+            <div class="bar" style="height:72%"><span>W5</span></div><div class="bar" style="height:78%"><span>W6</span></div>
+            <div class="bar" style="height:83%"><span>W7</span></div><div class="bar hi" style="height:93%"><span>W8</span></div>
+          </div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.24);margin-top:22px">+37 pts since joining</div>
+        </div>
+        <div class="dc">
+          <div class="dt">Today's Missions</div>
+          <div class="mli"><div class="mck done">✓</div><div class="mt">Morning affirmation</div><div class="mp">+30 XP</div></div>
+          <div class="mli"><div class="mck done">✓</div><div class="mt">Eye contact challenge</div><div class="mp">+50 XP</div></div>
+          <div class="mli" onclick="completeMission(this,80)"><div class="mck"></div><div class="mt">Send a thoughtful message</div><div class="mp">+80 XP</div></div>
+          <div class="mli" onclick="completeMission(this,120)"><div class="mck"></div><div class="mt">Cold conversation starter</div><div class="mp">+120 XP</div></div>
+        </div>
+      </div>
+      <div class="dc">
+        <div class="dt">Quick Actions</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <a href="ai-coach.html" class="btn-primary" style="font-size:.8rem;padding:9px 18px">🧠 AI Coach</a>
+          <button class="btn-outline" onclick="ds('missions',null)" style="font-size:.8rem;padding:8px 16px;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">🎯 Missions</button>
+          <button class="btn-outline" onclick="ds('health',null)" style="font-size:.8rem;padding:8px 16px;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">💯 Health Score</button>
+          <a href="community.html" class="btn-outline" style="font-size:.8rem;padding:8px 16px;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">🌐 Community</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEALTH SCORE -->
+    <div id="sc-health" class="sc">
+      <div class="sc-title">Relationship Health Score</div>
+      <div class="sc-sub">AI analysis across 8 dimensions · Updated 2h ago</div>
+      <div class="krow">
+        <div class="kb" style="border-color:rgba(200,68,90,.3);background:rgba(200,68,90,.08)"><div class="kl">Overall</div><div class="kv" style="color:var(--r-l)">82</div><div class="kc cup">Strongly Connected</div></div>
+        <div class="kb"><div class="kl">Strongest</div><div class="kv" style="font-size:1rem;color:#34d399">Emotional Bond</div><div class="kc" style="color:rgba(255,255,255,.3)">91/100</div></div>
+        <div class="kb"><div class="kl">Needs Work</div><div class="kv" style="font-size:1rem;color:#f87171">Conflict Style</div><div class="kc" style="color:rgba(255,255,255,.3)">68/100</div></div>
+        <div class="kb"><div class="kl">Monthly Growth</div><div class="kv">+7</div><div class="kc cup">↑ pts gained</div></div>
+      </div>
+      <div class="dc" style="margin-bottom:14px">
+        <div class="dt">All 8 Dimensions</div>
+        <div class="rbars">
+          <div class="rr"><div class="rl">Communication</div><div class="rt"><div class="rf" style="width:88%"></div></div><div class="rv">88</div></div>
+          <div class="rr"><div class="rl">Emotional Connection</div><div class="rt"><div class="rf" style="width:91%"></div></div><div class="rv">91</div></div>
+          <div class="rr"><div class="rl">Trust & Transparency</div><div class="rt"><div class="rf" style="width:79%"></div></div><div class="rv">79</div></div>
+          <div class="rr"><div class="rl">Conflict Resolution</div><div class="rt"><div class="rf" style="width:68%"></div></div><div class="rv">68</div></div>
+          <div class="rr"><div class="rl">Quality Time</div><div class="rt"><div class="rf" style="width:84%"></div></div><div class="rv">84</div></div>
+          <div class="rr"><div class="rl">Shared Goals</div><div class="rt"><div class="rf" style="width:76%"></div></div><div class="rv">76</div></div>
+          <div class="rr"><div class="rl">Physical Affection</div><div class="rt"><div class="rf" style="width:82%"></div></div><div class="rv">82</div></div>
+          <div class="rr"><div class="rl">Independence Balance</div><div class="rt"><div class="rf" style="width:73%"></div></div><div class="rv">73</div></div>
+        </div>
+      </div>
+      <div class="dc" style="border-color:rgba(200,68,90,.2);background:rgba(200,68,90,.06)">
+        <div class="dt">💡 AI Insight</div>
+        <p style="font-size:.875rem;color:rgba(255,255,255,.7);line-height:1.65">Your conflict resolution score (68) is your biggest growth area. You tend to withdraw during disagreements. Try the <strong style="color:var(--r-l)">Healthy Conflict mission series</strong> — users who completed it improved by an avg of 18 points.</p>
+      </div>
+    </div>
+
+    <!-- MISSIONS -->
+    <div id="sc-missions" class="sc">
+      <div class="sc-title">Missions</div>
+      <div class="sc-sub">Daily challenges to build real-world confidence and connection skills</div>
+      <div class="three">
+        <div class="kb"><div class="kl">Total XP</div><div class="kv">2,840</div><div class="kc cup">Level 7 · Connector</div></div>
+        <div class="kb"><div class="kl">Completed</div><div class="kv">24</div><div class="kc" style="color:rgba(255,255,255,.3)">total</div></div>
+        <div class="kb"><div class="kl">Streak</div><div class="kv">🔥 14</div><div class="kc cup">days</div></div>
+      </div>
+      <div class="dc">
+        <div class="dt">Available Missions — Click to Complete</div>
+        <div class="mli"><div class="mck done">✓</div><div style="flex:1"><div class="mt">Morning Confidence Affirmation</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Easy · Self-awareness</div></div><div class="mp">+30 XP ✓</div></div>
+        <div class="mli"><div class="mck done">✓</div><div style="flex:1"><div class="mt">3-Second Eye Contact Challenge</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Easy · Presence</div></div><div class="mp">+50 XP ✓</div></div>
+        <div class="mli" onclick="completeMission(this,80)"><div class="mck"></div><div style="flex:1"><div class="mt">Send a Thoughtful Message</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Medium · Connection</div></div><div class="mp">+80 XP</div></div>
+        <div class="mli" onclick="completeMission(this,120)"><div class="mck"></div><div style="flex:1"><div class="mt">Cold Conversation Starter</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Hard · Courage</div></div><div class="mp">+120 XP</div></div>
+        <div class="mli" onclick="completeMission(this,150)"><div class="mck"></div><div style="flex:1"><div class="mt">Vulnerability Journal Entry</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Medium · Self-growth</div></div><div class="mp">+150 XP</div></div>
+        <div class="mli" onclick="completeMission(this,300)"><div class="mck"></div><div style="flex:1"><div class="mt">Ask Someone Out for Coffee</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Hard · Courage · Premium</div></div><div class="mp">+300 XP</div></div>
+        <div class="mli" onclick="completeMission(this,250)"><div class="mck"></div><div style="flex:1"><div class="mt">Couple Deep Talk (36 Questions)</div><div style="font-size:.7rem;color:rgba(255,255,255,.3)">Hard · Intimacy</div></div><div class="mp">+250 XP</div></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="sc-analytics" class="sc">
+      <div class="sc-title">Your Analytics</div>
+      <div class="sc-sub">Deep insights into your growth journey</div>
+      <div class="krow">
+        <div class="kb"><div class="kl">Chats Improved</div><div class="kv">47</div><div class="kc cup">↑ 12 this month</div></div>
+        <div class="kb"><div class="kl">AI Sessions</div><div class="kv">89</div><div class="kc cup">↑ 23 this month</div></div>
+        <div class="kb"><div class="kl">Avg Session</div><div class="kv">18m</div><div class="kc" style="color:rgba(255,255,255,.3)">minutes</div></div>
+        <div class="kb"><div class="kl">Helped Others</div><div class="kv">34</div><div class="kc cup">community replies</div></div>
+      </div>
+      <div class="two">
+        <div class="dc">
+          <div class="dt">Weekly XP Activity</div>
+          <div class="bChart">
+            <div class="bar" style="height:55%"><span>Mon</span></div><div class="bar" style="height:75%"><span>Tue</span></div>
+            <div class="bar" style="height:48%"><span>Wed</span></div><div class="bar hi" style="height:92%"><span>Thu</span></div>
+            <div class="bar" style="height:65%"><span>Fri</span></div><div class="bar" style="height:40%"><span>Sat</span></div>
+            <div class="bar" style="height:30%"><span>Sun</span></div>
+          </div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.24);margin-top:22px">340 XP this week · Best: Thursday</div>
+        </div>
+        <div class="dc">
+          <div class="dt">Skills Progress</div>
+          <div class="rbars">
+            <div class="rr"><div class="rl">Confidence</div><div class="rt"><div class="rf" style="width:78%"></div></div><div class="rv">78</div></div>
+            <div class="rr"><div class="rl">Communication</div><div class="rt"><div class="rf" style="width:85%"></div></div><div class="rv">85</div></div>
+            <div class="rr"><div class="rl">Flirting IQ</div><div class="rt"><div class="rf" style="width:62%"></div></div><div class="rv">62</div></div>
+            <div class="rr"><div class="rl">Emotional Intel.</div><div class="rt"><div class="rf" style="width:71%"></div></div><div class="rv">71</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUPLE -->
+    <div id="sc-couple" class="sc">
+      <div class="sc-title">Couple Dashboard 💑</div>
+      <div class="sc-sub">Your shared relationship space — track, celebrate, and grow together</div>
+      <div class="dc" style="margin-bottom:14px;border-color:rgba(200,68,90,.2);background:rgba(200,68,90,.06)">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <div style="display:flex"><div class="avatar av-md" style="background:linear-gradient(135deg,var(--r),var(--g))">R</div><div class="avatar av-md" style="background:linear-gradient(135deg,#4facfe,#00f2fe);margin-left:-10px">P</div></div>
+          <div><div style="font-size:.95rem;font-weight:600;color:#fff">Rahul & Priya</div><div style="font-size:.73rem;color:rgba(255,255,255,.35)">Together 2 years · Anniversary: March 14</div></div>
+          <div style="margin-left:auto;text-align:center"><div style="font-family:var(--ff-d);font-size:2rem;font-weight:700;color:var(--r-l)">82</div><div style="font-size:.66rem;color:rgba(255,255,255,.3)">Couple Score</div></div>
+        </div>
+        <div class="rbars">
+          <div class="rr"><div class="rl">Connection Today</div><div class="rt"><div class="rf" style="width:85%"></div></div><div class="rv">85</div></div>
+          <div class="rr"><div class="rl">Recent Mood</div><div class="rt"><div class="rf" style="width:72%"></div></div><div class="rv">72</div></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="dc">
+          <div class="dt">Shared Goals</div>
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+            <div style="display:flex;align-items:center;gap:9px;font-size:.83rem"><span style="color:#34d399">✓</span><span style="color:rgba(255,255,255,.7)">Weekend trip to Coorg planned</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:.83rem"><span style="color:#34d399">✓</span><span style="color:rgba(255,255,255,.7)">Try cooking a new cuisine together</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:.83rem"><span style="color:rgba(255,255,255,.3)">○</span><span style="color:rgba(255,255,255,.5)">Digital detox Sunday</span></div>
+            <div style="display:flex;align-items:center;gap:9px;font-size:.83rem"><span style="color:rgba(255,255,255,.3)">○</span><span style="color:rgba(255,255,255,.5)">36 Questions conversation</span></div>
+          </div>
+          <button onclick="showToast('Goal added! 🎯')" style="margin-top:12px;background:rgba(200,68,90,.15);color:var(--r-l);border:1px solid rgba(200,68,90,.25);border-radius:8px;padding:7px 14px;font-size:.76rem;cursor:pointer;font-family:var(--ff-b)">+ Add Goal</button>
+        </div>
+        <div class="dc">
+          <div class="dt">Upcoming Dates 📅</div>
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+            <div style="padding:10px;background:rgba(255,255,255,.04);border-radius:8px;border-left:3px solid var(--r)"><div style="font-size:.75rem;font-weight:600;color:var(--r-l)">This Weekend</div><div style="font-size:.82rem;color:rgba(255,255,255,.7)">Rooftop sunset dinner 🌅</div></div>
+            <div style="padding:10px;background:rgba(255,255,255,.04);border-radius:8px;border-left:3px solid var(--g)"><div style="font-size:.75rem;font-weight:600;color:var(--g)">Aug 15</div><div style="font-size:.82rem;color:rgba(255,255,255,.7)">Coorg anniversary trip 🏔️</div></div>
+          </div>
+          <button onclick="showToast('Date idea generated! 💡')" style="margin-top:12px;background:rgba(201,145,58,.12);color:var(--g);border:1px solid rgba(201,145,58,.25);border-radius:8px;padding:7px 14px;font-size:.76rem;cursor:pointer;font-family:var(--ff-b)">Plan Date with AI 🤖</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="sc-settings" class="sc">
+      <div class="sc-title">Settings</div>
+      <div class="sc-sub">Manage your account and preferences</div>
+      <div class="dc" style="max-width:560px;margin-bottom:14px">
+        <div class="dt">Account</div>
+        <div class="set-row"><div><div class="set-lbl">Full Name</div></div><span style="font-size:.875rem;color:rgba(255,255,255,.9)" id="set-name">Rahul Kumar</span></div>
+        <div class="set-row"><div><div class="set-lbl">Email</div></div><span style="font-size:.875rem;color:rgba(255,255,255,.9)" id="set-email">rahul@example.com</span></div>
+        <div class="set-row"><div><div class="set-lbl">City</div></div><span style="font-size:.875rem;color:rgba(255,255,255,.9)">Bangalore</span></div>
+        <div class="set-row" style="border:none"><div><div class="set-lbl">Subscription</div></div><span class="badge badge-rose">Premium · ₹899/mo</span></div>
+      </div>
+      <div class="dc" style="max-width:560px">
+        <div class="dt">Preferences</div>
+        <div class="set-row">
+          <div><div class="set-lbl">Daily Reminders</div><div class="set-sub">Push & email notifications</div></div>
+          <label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+        </div>
+        <div class="set-row">
+          <div><div class="set-lbl">Anonymous Community</div><div class="set-sub">Post without revealing identity</div></div>
+          <label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+        </div>
+        <div class="set-row">
+          <div><div class="set-lbl">WhatsApp Alerts</div><div class="set-sub">Mission reminders via WhatsApp</div></div>
+          <label class="toggle-wrap"><input type="checkbox" class="toggle-inp"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+        </div>
+        <div class="set-row" style="border:none">
+          <div><div class="set-lbl">Privacy Mode</div><div class="set-sub">Enhanced data protection</div></div>
+          <label class="toggle-wrap"><input type="checkbox" class="toggle-inp"><span class="toggle-track"></span><span class="toggle-thumb"></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-placeholder"></div>
+<script src="js/partials.js"></script><script src="js/global.js"></script>
+<script>
+function ds(name,el){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('act'));
+  document.querySelectorAll('.si').forEach(i=>i.classList.remove('act'));
+  document.getElementById('sc-'+name)?.classList.add('act');
+  if(el)el.classList.add('act');
+}
+function completeMission(el,xp){
+  const c=el.querySelector('.mck');if(c.classList.contains('done'))return;
+  c.classList.add('done');c.textContent='✓';
+  const p=el.querySelector('.mp');if(p)p.textContent='+'+xp+' XP ✓';
+  showToast('Mission complete! +'+xp+' XP 🎉');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const u=Store?.get('user');
+  if(u){
+    document.getElementById('dash-name').textContent=(u.name||'Rahul').split(' ')[0];
+    document.getElementById('set-name').textContent=u.name||'Rahul Kumar';
+    document.getElementById('set-email').textContent=u.email||'rahul@example.com';
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About — AmourAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/global.css">
+<style>
+.about-hero{background:var(--dark);padding:100px 5% 70px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.about-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 50%,rgba(200,68,90,.1) 0%,transparent 60%);pointer-events:none;}
+.acs{position:relative;height:280px;}
+.acs-card{position:absolute;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:18px;width:240px;}
+.acs-card:nth-child(1){top:0;left:0;z-index:3;}
+.acs-card:nth-child(2){top:28px;left:36px;z-index:2;opacity:.65;}
+.acs-card:nth-child(3){top:56px;left:72px;z-index:1;opacity:.35;}
+.acs-num{font-family:var(--ff-d);font-size:2.2rem;font-weight:700;color:var(--r-l);}
+.acs-lbl{font-size:.75rem;color:rgba(255,255,255,.38);}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.val-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--b-soft);padding:24px;transition:var(--tr);}
+.val-card:hover{box-shadow:var(--sh-s);}
+.val-icon{font-size:1.6rem;margin-bottom:10px;}
+.val-title{font-family:var(--ff-d);font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+.val-desc{font-size:.82rem;color:var(--ink-2);line-height:1.7;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.team-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--b-soft);padding:24px 18px;text-align:center;transition:var(--tr);}
+.team-card:hover{box-shadow:var(--sh-s);}
+.team-av{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;margin:0 auto 12px;}
+.team-name{font-family:var(--ff-d);font-size:1rem;font-weight:700;margin-bottom:3px;}
+.team-role{font-size:.74rem;color:var(--ink-3);}
+.ms-list{display:flex;flex-direction:column;max-width:660px;margin:40px auto 0;}
+.ms-item{display:flex;gap:20px;padding-bottom:28px;position:relative;}
+.ms-item::before{content:'';position:absolute;left:18px;top:38px;bottom:0;width:1.5px;background:rgba(200,68,90,.2);}
+.ms-item:last-child::before{display:none;}
+.ms-dot{width:38px;height:38px;border-radius:50%;background:rgba(200,68,90,.15);border:2px solid var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;color:var(--r-l);font-weight:700;}
+.ms-date{font-size:.75rem;font-weight:600;color:var(--r-l);margin-bottom:3px;}
+.ms-title{font-size:.92rem;font-weight:600;color:#fff;margin-bottom:3px;}
+.ms-desc{font-size:.78rem;color:rgba(255,255,255,.36);line-height:1.6;}
+@media(max-width:1000px){.about-hero{grid-template-columns:1fr;}.acs{display:none;}.team-grid{grid-template-columns:1fr 1fr;}.mission-grid{grid-template-columns:1fr;}.val-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr 1fr;}.val-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div><div id="login-modal-placeholder"></div>
+
+<div class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div style="position:relative">
+    <div class="chip chip-dark">About AmourAI</div>
+    <h1 class="h1" style="color:#fff">We believe every Indian deserves a <em class="em">great love life</em></h1>
+    <p class="lead" style="color:rgba(255,255,255,.48);max-width:480px;margin-top:14px">AmourAI was built because loneliness is an epidemic — and no one was building the tools to actually solve it. We combine AI with relationship psychology to help people build real skills, not just swipe more.</p>
+    <div style="display:flex;gap:13px;margin-top:26px">
+      <a href="index.html" class="btn-primary">Start Free Today</a>
+      <a href="contact.html" class="btn-ghost-light">Work With Us</a>
+    </div>
+  </div>
+  <div class="acs">
+    <div class="acs-card"><div class="acs-num">2.1L+</div><div class="acs-lbl">Lives impacted across India</div></div>
+    <div class="acs-card"><div class="acs-num">₹4.8Cr</div><div class="acs-lbl">Monthly recurring revenue</div></div>
+    <div class="acs-card"><div class="acs-num">4.9★</div><div class="acs-lbl">App store rating</div></div>
+  </div>
+</div>
+
+<!-- Mission -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="mission-grid">
+      <div>
+        <div class="chip">Our Mission</div>
+        <h2 class="h2">Solving the <em class="em">loneliness epidemic</em><br>one conversation at a time</h2>
+        <p class="lead" style="margin-top:14px">India has 500 million+ singles. Dating apps created more anxiety than connections. Coaching was unaffordable. Social media made everyone feel inadequate. We decided to build the solution — accessible, evidence-based, AI-powered relationship coaching for every Indian.</p>
+      </div>
+      <div class="stack">
+        <div class="card"><div style="font-size:1.4rem;margin-bottom:7px">🧠</div><div class="h3" style="margin-bottom:5px">Science-first</div><p style="font-size:.84rem;color:var(--ink-2)">Every feature built on attachment theory, Gottman Method, NLP, and positive psychology research.</p></div>
+        <div class="card"><div style="font-size:1.4rem;margin-bottom:7px">🇮🇳</div><div class="h3" style="margin-bottom:5px">Built for India</div><p style="font-size:.84rem;color:var(--ink-2)">We understand arranged marriages, joint families, and the unique pressures of modern Indian dating.</p></div>
+        <div class="card"><div style="font-size:1.4rem;margin-bottom:7px">🔒</div><div class="h3" style="margin-bottom:5px">Privacy first</div><p style="font-size:.84rem;color:var(--ink-2)">End-to-end encryption, zero data selling — ever. Your relationship data is sacred.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:var(--surf)">
+  <div class="container">
+    <div class="sh center reveal"><div class="chip">Our Values</div><h2 class="h2">What drives everything we <em class="em">build</em></h2></div>
+    <div class="val-grid">
+      <div class="val-card reveal"><div class="val-icon">💗</div><div class="val-title">Compassion Over Algorithms</div><p class="val-desc">We build AI that treats users with dignity. No manipulation, no dark patterns — just genuine support.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🌱</div><div class="val-title">Growth, Not Perfection</div><p class="val-desc">We celebrate small wins. Confidence is built in 1% increments, not overnight transformations.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🔍</div><div class="val-title">Evidence-Based Always</div><p class="val-desc">No pseudoscience, no gimmicks. Every approach backed by peer-reviewed relationship research.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🛡️</div><div class="val-title">Safety & Privacy</div><p class="val-desc">Your data belongs to you. We will never sell, share, or monetize your personal relationship data.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🌐</div><div class="val-title">Inclusive by Design</div><p class="val-desc">For every gender, orientation, and relationship style. Love has no single shape — neither do we.</p></div>
+      <div class="val-card reveal"><div class="val-icon">⚡</div><div class="val-title">Action Over Advice</div><p class="val-desc">We give you real practice, not just information. Knowledge without action is just trivia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section" style="background:var(--white)">
+  <div class="container">
+    <div class="sh center reveal"><div class="chip">The Team</div><h2 class="h2">Built by people who've <em class="em">been there</em></h2></div>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,var(--r),var(--g))">AK</div><div class="team-name">Aryan Kapoor</div><div class="team-role">Co-founder & CEO · Ex-Tinder India</div></div>
+      <div class="team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">SM</div><div class="team-name">Shreya Mehta</div><div class="team-role">Co-founder & CTO · Ex-Google</div></div>
+      <div class="team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#111">RP</div><div class="team-name">Dr. Rohan Patel</div><div class="team-role">Chief Psychologist · PhD, NIMHANS</div></div>
+      <div class="team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#fa709a,#fee140)">ND</div><div class="team-name">Neha Desai</div><div class="team-role">Head of Growth · Ex-Meesho</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Milestones -->
+<section class="section" style="background:var(--dark)">
+  <div class="container">
+    <div class="sh center"><div class="chip chip-dark">Our Journey</div><h2 class="h2" style="color:#fff">From idea to <em class="em">₹100 Crore</em></h2></div>
+    <div class="ms-list">
+      <div class="ms-item"><div class="ms-dot">Q1</div><div><div class="ms-date">Jan 2024</div><div class="ms-title">Founded in Bangalore</div><div class="ms-desc">Started with a WhatsApp group and a strong belief India needed better relationship education.</div></div></div>
+      <div class="ms-item"><div class="ms-dot">Q2</div><div><div class="ms-date">Jun 2024</div><div class="ms-title">1,000 Beta Users</div><div class="ms-desc">Launched closed beta. 94% satisfaction. First viral moment on Instagram — 50k impressions overnight.</div></div></div>
+      <div class="ms-item"><div class="ms-dot">Q3</div><div><div class="ms-date">Oct 2024</div><div class="ms-title">Seed Round: ₹3.5Cr</div><div class="ms-desc">Raised from Kalaari Capital and 3 angel investors. Team grew to 18 people.</div></div></div>
+      <div class="ms-item"><div class="ms-dot">Q4</div><div><div class="ms-date">Mar 2025</div><div class="ms-title">1 Lakh Users</div><div class="ms-desc">4.9★ on Play Store. Featured in Economic Times as "Top 10 AI Startup to Watch."</div></div></div>
+      <div class="ms-item"><div class="ms-dot">Now</div><div><div class="ms-date">Jul 2025</div><div class="ms-title">2.1 Lakh Users & ₹4.8Cr MRR</div><div class="ms-desc">Series A in progress. Expanding to Tier-2 cities and vernacular languages.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>Join us on this <em style="font-style:italic;color:rgba(255,255,255,.8)">mission</em></h2>
+  <p>Help us build the world's most intelligent relationship ecosystem.</p>
+  <div class="cta-btns"><button class="btn-white" onclick="openLoginModal()">Start Free Today</button><a href="contact.html" class="btn-ghost-light">Join Our Team →</a></div>
+</div>
+
+<div id="footer-placeholder"></div><div id="toast-placeholder"></div>
+<script src="js/partials.js"></script><script src="js/global.js"></script>
+</body></html>

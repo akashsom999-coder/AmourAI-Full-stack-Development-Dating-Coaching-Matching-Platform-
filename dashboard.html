@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact — AmourAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/global.css">
+<style>
+.contact-hero{background:var(--dark);text-align:center;padding:96px 5% 68px;position:relative;overflow:hidden;}
+.ch-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(200,68,90,.12) 0%,transparent 60%);pointer-events:none;}
+.contact-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;max-width:940px;margin:0 auto;padding:56px 5%;align-items:start;}
+.ci-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--b-soft);padding:30px;}
+.ci-title{font-family:var(--ff-d);font-size:1.35rem;font-weight:700;margin-bottom:5px;}
+.ci-sub{font-size:.84rem;color:var(--ink-2);margin-bottom:24px;}
+.ci-item{display:flex;align-items:flex-start;gap:13px;margin-bottom:20px;}
+.ci-ic{width:38px;height:38px;border-radius:11px;background:var(--r-p);border:1px solid var(--r-l);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+.ci-lbl{font-size:.7rem;color:var(--ink-3);margin-bottom:2px;}
+.ci-val{font-size:.86rem;font-weight:500;color:var(--ink);}
+.cf-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--b-soft);padding:30px;}
+.cf-title{font-family:var(--ff-d);font-size:1.35rem;font-weight:700;margin-bottom:5px;}
+.cf-sub{font-size:.84rem;color:var(--ink-2);margin-bottom:22px;}
+.form-success{text-align:center;padding:28px;display:none;}
+.form-success.show{display:block;}
+.fs-ic{font-size:2.8rem;margin-bottom:10px;}
+.fs-title{font-family:var(--ff-d);font-size:1.35rem;font-weight:700;color:var(--ink);margin-bottom:7px;}
+.fs-sub{font-size:.84rem;color:var(--ink-2);}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div><div id="login-modal-placeholder"></div>
+<div class="contact-hero">
+  <div class="ch-bg"></div>
+  <div style="position:relative">
+    <div class="chip chip-dark">Get in Touch</div>
+    <h1 class="h1" style="color:#fff">We'd love to <em class="em">hear from you</em></h1>
+    <p class="lead" style="color:rgba(255,255,255,.42);max-width:430px;margin:11px auto 0">Support, partnerships, media, or just a kind hello — we reply to every message within 24 hours.</p>
+  </div>
+</div>
+
+<div class="contact-layout">
+  <div>
+    <div class="ci-card">
+      <div class="ci-title">Talk to Us</div>
+      <div class="ci-sub">Multiple ways to reach the AmourAI team</div>
+      <div class="ci-item"><div class="ci-ic">📧</div><div><div class="ci-lbl">Email Support</div><div class="ci-val">hello@amourai.com</div></div></div>
+      <div class="ci-item"><div class="ci-ic">📱</div><div><div class="ci-lbl">WhatsApp</div><div class="ci-val">+91 98765 43210</div></div></div>
+      <div class="ci-item"><div class="ci-ic">🏢</div><div><div class="ci-lbl">Office</div><div class="ci-val">Koramangala, Bangalore · 560034</div></div></div>
+      <div class="ci-item"><div class="ci-ic">⏰</div><div><div class="ci-lbl">Support Hours</div><div class="ci-val">Mon–Sat, 9am–8pm IST</div></div></div>
+      <div class="divider"></div>
+      <div style="font-size:.82rem;color:var(--ink-3);margin-bottom:12px">Follow us</div>
+      <div style="display:flex;gap:9px">
+        <a class="fs-btn" href="#" style="background:var(--r-p);border-color:var(--r-l);color:var(--r)">𝕏</a>
+        <a class="fs-btn" href="#" style="background:var(--r-p);border-color:var(--r-l);color:var(--r)">in</a>
+        <a class="fs-btn" href="#" style="background:var(--r-p);border-color:var(--r-l);color:var(--r)">📸</a>
+        <a class="fs-btn" href="#" style="background:var(--r-p);border-color:var(--r-l);color:var(--r)">▶</a>
+      </div>
+    </div>
+    <!-- Quick Links -->
+    <div style="background:var(--surf);border-radius:var(--r-lg);border:1px solid var(--b-soft);padding:22px;margin-top:18px">
+      <div style="font-size:.83rem;font-weight:600;color:var(--ink);margin-bottom:14px">Quick Help</div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <a href="pricing.html" style="font-size:.84rem;color:var(--r);display:flex;align-items:center;gap:7px">💳 Billing & Subscription issues →</a>
+        <a href="ai-coach.html" style="font-size:.84rem;color:var(--r);display:flex;align-items:center;gap:7px">🧠 AI Coach not working? →</a>
+        <a href="dashboard.html" style="font-size:.84rem;color:var(--r);display:flex;align-items:center;gap:7px">⚙️ Account settings help →</a>
+        <a href="blog.html" style="font-size:.84rem;color:var(--r);display:flex;align-items:center;gap:7px">📖 Read our Help Articles →</a>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cf-card">
+      <div id="contact-form-wrap">
+        <div class="cf-title">Send a Message</div>
+        <div class="cf-sub">We reply to every message within 24 hours</div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input class="inp" type="text" id="cf-fname" placeholder="Rahul"></div>
+          <div class="form-group"><label>Last Name</label><input class="inp" type="text" id="cf-lname" placeholder="Kumar"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input class="inp" type="email" id="cf-email" placeholder="rahul@example.com"></div>
+        <div class="form-group"><label>Phone (optional)</label><input class="inp" type="tel" id="cf-phone" placeholder="+91 98765 43210"></div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select class="inp" id="cf-subject">
+            <option>General Enquiry</option>
+            <option>Technical Support</option>
+            <option>Partnership / B2B</option>
+            <option>Media / Press</option>
+            <option>Investor Relations</option>
+            <option>Career Opportunity</option>
+            <option>Feedback / Suggestion</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea class="inp" id="cf-message" placeholder="Tell us how we can help..." style="min-height:100px;resize:vertical;"></textarea></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="submitContact()">Send Message →</button>
+      </div>
+      <div class="form-success" id="contact-success">
+        <div class="fs-ic">💌</div>
+        <div class="fs-title">Message Sent!</div>
+        <p class="fs-sub">Thank you for reaching out. Our team will reply within 24 hours.</p>
+        <a href="index.html" class="btn-primary" style="margin-top:18px;display:inline-flex">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div><div id="toast-placeholder"></div>
+<script src="js/partials.js"></script><script src="js/global.js"></script>
+<script>
+function submitContact(){
+  const email=document.getElementById('cf-email').value;
+  const msg=document.getElementById('cf-message').value;
+  if(!email){showToast('Please enter your email','⚠️');return;}
+  if(!msg){showToast('Please write a message','⚠️');return;}
+  document.getElementById('contact-form-wrap').style.display='none';
+  document.getElementById('contact-success').classList.add('show');
+  showToast('Message sent! We\'ll reply within 24h 💌');
+}
+</script>
+</body></html>
